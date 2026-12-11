@@ -27,6 +27,11 @@
 
   # Nix configuration
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  # Only root may add unsigned packages to the store. NixOS-WSL adds the
+  # default user here whenever sudo needs no password, and a trusted user
+  # can replace what runs from the store without sudo: tools that run
+  # unattended as this user from a store package refuse to start then.
+  nix.settings.trusted-users = lib.mkForce [ "root" ];
   # Home Manager uses the system pkgs (useGlobalPkgs), so unfree must be
   # allowed here rather than in home/default.nix.
   nixpkgs.config.allowUnfree = true;
