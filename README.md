@@ -184,7 +184,7 @@ install into a fully configured runner. See `arch/README.md` for the steps.
 - **Shell**: Fish with vi key bindings
 - **Prompt**: Starship with custom Gruvbox theme
 - **Editor**: Neovim (set as `$EDITOR`)
-- **Aliases**: `ll`, `gs` (git status), `hm-rebuild` (auto-detects system architecture)
+- **Aliases**: `ll`, `gs` (git status), `t <name>` (attach to or create a named tmux session), `rebuild` (applies the configuration with the right command for the host), `hm-rebuild` (auto-detects system architecture)
 - **GitHub token**: `GITHUB_PERSONAL_ACCESS_TOKEN`, exported from the `github/mcp_token` secret when it is present and readable (see Secrets Management)
 
 ### Development Tools

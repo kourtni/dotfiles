@@ -153,6 +153,20 @@ in
       dsh = "node --expose-internals $HOME/.npm-global/bin/dsh $argv";
       ll = "ls -l";
       gs = "git status";
+      # `t <name>` attaches to the named tmux session, creating it if needed.
+      # Inside tmux it switches the client instead, since tmux refuses to
+      # nest an attach. With no name it attaches to the most recent session.
+      t = ''
+        if test (count $argv) -eq 0
+          tmux attach 2>/dev/null; or tmux new-session
+        else if set -q TMUX
+          tmux has-session -t "=$argv[1]" 2>/dev/null
+          or tmux new-session -d -s $argv[1]
+          and tmux switch-client -t "=$argv[1]"
+        else
+          tmux new-session -A -s $argv[1]
+        end
+      '';
       # Portable Nix upgrade command
       nix-upgrade = ''
         set -l system_type "$SYSTEM_TYPE"
@@ -186,6 +200,16 @@ in
             echo "Current version: "(nix --version)
             sudo nix upgrade-nix
             echo "New version: "(nix --version)
+        end
+      '';
+      # Short name for "apply this configuration here". NixOS hosts manage Home
+      # Manager as a system module, so they need nixos-rebuild; everywhere else
+      # hm-rebuild already runs the right command.
+      rebuild = ''
+        if test -e /etc/NIXOS
+          nixos-rebuild switch --sudo --flake ~/dotfiles#wsl --override-input user-config "path:$HOME/.config/dotfiles" --no-write-lock-file $argv
+        else
+          hm-rebuild
         end
       '';
     } // (if isDarwin then {
