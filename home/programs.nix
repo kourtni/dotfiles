@@ -287,10 +287,34 @@ in
     baseIndex = 1;
     historyLimit = 50000;
     terminal = "tmux-256color";
+    plugins = [
+      {
+        plugin = pkgs.tmuxPlugins.catppuccin;
+        # Options must be set before the plugin runs, which is where Home
+        # Manager places a plugin's extraConfig.
+        extraConfig = ''
+          set -g @catppuccin_flavor "mocha"
+          set -g @catppuccin_window_status_style "rounded"
+          # Label windows by name; the default is the pane title, which is
+          # usually just the hostname.
+          set -g @catppuccin_window_text " #W"
+          set -g @catppuccin_window_current_text " #W"
+        '';
+      }
+    ];
     extraConfig = ''
-      # Pass true color through so Gruvbox renders correctly.
+      # Pass true color through so the theme renders correctly.
       set -ag terminal-overrides ",*:RGB"
       set -g renumber-windows on
+
+      # Status bar at the top, built from the theme's modules. These lines
+      # must come after the plugin has loaded.
+      set -g status-position top
+      set -g status-left-length 100
+      set -g status-right-length 100
+      set -g status-left ""
+      set -g status-right "#{E:@catppuccin_status_application}"
+      set -ag status-right "#{E:@catppuccin_status_session}"
 
       # Split and open new windows in the current pane's directory.
       bind '"' split-window -v -c "#{pane_current_path}"
