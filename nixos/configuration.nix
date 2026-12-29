@@ -32,6 +32,11 @@
   # can replace what runs from the store without sudo: tools that run
   # unattended as this user from a store package refuse to start then.
   nix.settings.trusted-users = lib.mkForce [ "root" ];
+  # Public key for packages I sign myself. Trusting it lets an ordinary user
+  # install those packages without being a trusted user.
+  nix.settings.extra-trusted-public-keys = [
+    "factory-release-1:oV0M42lBA8i4IO93DY/pePZMdLFmeegZAD4uaA1axSA="
+  ];
   # Home Manager uses the system pkgs (useGlobalPkgs), so unfree must be
   # allowed here rather than in home/default.nix.
   nixpkgs.config.allowUnfree = true;
