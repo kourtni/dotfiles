@@ -4,15 +4,17 @@ This is a post-install profile for Macmini8,1. The Arch runner instructions in t
 
 ## Before changing the Mac
 
-- Make an encrypted, independent backup. Test a restore of important files and confirm you can unlock the backup from another device. Include unpushed Git branches, local configuration, developer projects, SSH material and the existing SOPS age key. Keep private material out of Git and the installer stick.
-- Save the current dotfiles checkout separately, including any local user-config.nix. Keep the workstation patch or bundle with the backup. The installer image alone does not include the workstation changes.
+- Verify the keys you need on a separate trusted device or encrypted backup. In particular, confirm that the saved SOPS age identity can decrypt the repository secrets without displaying the plaintext. Check any SSH or signing keys you still use and confirm an independent way to sign in to GitHub. Never put private keys in Git, the Nix input directory or on the installer stick. A keys-only backup leaves all other local data at risk during partitioning.
+- Save the workstation bundle off this Mac if you want to restore the local branch. It is not on GitHub and the ISO does not contain it. The Linux user settings can be recreated from the template.
 - Prepare a spare USB stick (8 GB or larger), wired keyboard, display and Ethernet. Confirm which device can be erased before writing the ISO. Disconnect the backup disk before installation.
 - Follow [T2 pre-installation](https://wiki.t2linux.org/guides/preinstall/) for USB preparation and Startup Security Utility. Booting Linux requires allowing external media and setting Secure Boot to No Security, which reduces boot protection. Keep physical control of the Mac.
 - Use Option at startup to test EFI Boot. Check keyboard, display, network and disk identification with `lsblk -o NAME,SIZE,MODEL,FSTYPE,MOUNTPOINTS`. Return to macOS to confirm it still boots. Follow the [firmware guide](https://wiki.t2linux.org/guides/wifi-bluetooth/) while macOS is available.
 
 ## Installation boundary
 
-Choose the target and backup strategy before partitioning. For dual boot, create a separate partition in macOS Disk Utility after backup verification. Preserve the Apple APFS container and existing EFI filesystem. Never use automatic whole-disk partitioning for dual boot. Recheck the target by size and model before formatting anything.
+Recommended layout pending confirmation: keep bootable macOS for Apple firmware updates and recovery and use Arch as the everyday system. See the [T2 Linux roadmap](https://wiki.t2linux.org/roadmap/). Arch updates its own drivers. The wireless firmware guide also offers method 5 without an installed macOS.
+
+Before resizing, verify the keys and confirm the live partition map, APFS capacity and resize limits agree. Recheck after any macOS updates. Avoid resizing while any disk operation is active. For dual boot, create a separate partition in macOS Disk Utility only after confirming the desired sizes. Preserve the Apple APFS container and existing EFI filesystem. Never use automatic whole-disk partitioning for dual boot. Recheck the target by size and model before formatting anything.
 
 Use the [Arch T2 instructions](https://wiki.t2linux.org/distributions/arch/installation/) for the kernel, bootloader, fan control, sound and firmware. Use a minimal installation with Bash, Git, sudo, NetworkManager and a regular user with sudo access. Verify Ethernet and a successful boot from the installed system before continuing. Leave the display manager disabled for now.
 
