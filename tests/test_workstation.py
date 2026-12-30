@@ -21,7 +21,7 @@ class WorkstationTests(unittest.TestCase):
         for package in packages:
             self.assertRegex(package, r"^[a-z0-9][a-z0-9+.-]*$")
             self.assertIn(package, result.stdout.splitlines())
-        self.assertTrue({"nix", "hyprland", "kitty", "waybar", "wofi"} <= set(packages))
+        self.assertTrue({"nix", "hyprland", "kitty", "waybar", "wofi", "podman"} <= set(packages))
         self.assertFalse({"linux", "linux-lts", "github-runner", "grub"} & set(packages))
 
     def test_invalid_arguments(self):

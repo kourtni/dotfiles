@@ -18,6 +18,7 @@ nix
 pipewire
 pipewire-alsa
 pipewire-pulse
+podman
 python
 sddm
 slurp
