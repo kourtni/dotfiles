@@ -53,18 +53,3 @@ systemctl --failed
 Resolve activation or service failures before rebooting. Home Manager moves conflicting files to timestamped .hm-backup files. SDDM is enabled for the next boot. Select Hyprland. Bash starts Fish interactively. Super+Q opens Kitty, Super+R opens Wofi, Super+/ shows bindings, and Super+B prefers Chrome with Chromium as fallback. Check Waybar, screenshots, audio, Wi-Fi, Bluetooth, cooling, sleep and a second cold boot. Keep backups until the restored workstation is verified.
 
 For later user configuration changes run `hm-rebuild` from Fish. Keep the local branch until its changes are incorporated upstream.
-
-## Podman on Arch
-
-The package stage installs [Podman](https://archlinux.org/packages/extra/x86_64/podman/). Run it directly as the desktop user. The macOS VM is unnecessary on this Linux installation. This is a fresh container store. Rebuild or pull images and restore any required application data separately.
-
-Check the user's subordinate ID allocations and rootless operation from a fresh login.
-
-```bash
-grep "^$(id -un):" /etc/subuid /etc/subgid
-podman info --format '{{.Host.Security.Rootless}}'
-podman images
-podman volume ls
-```
-
-If either mapping is missing, arrange non-overlapping subordinate UID and GID ranges for the user before starting containers. The rootless check should print true. No system-wide Docker socket or privileged container service is enabled by this profile.
