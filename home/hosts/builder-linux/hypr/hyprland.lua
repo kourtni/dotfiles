@@ -88,7 +88,7 @@ end
 
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("~/.config/wofi/powermenu.sh"),        desc("Power menu"))
 hl.bind(mainMod .. " + slash",  hl.dsp.exec_cmd("~/.config/hypr/scripts/keybinds.sh"), desc("Show keybind cheatsheet"))
-hl.bind(mainMod .. " + B",      hl.dsp.exec_cmd("google-chrome-stable"),               desc("Open browser"))
+hl.bind(mainMod .. " + B",      hl.dsp.exec_cmd("if command -v google-chrome-stable >/dev/null; then exec google-chrome-stable; else exec chromium; fi"),               desc("Open browser"))
 hl.bind(mainMod .. " + Q",      hl.dsp.exec_cmd("kitty"),                              desc("Open terminal"))
 hl.bind(mainMod .. " + C",      hl.dsp.window.close(),                                 desc("Close window"))
 hl.bind(mainMod .. " + M",      hl.dsp.exec_cmd("~/.config/hypr/scripts/logout.sh"),   desc("Exit Hyprland (back to login)"))

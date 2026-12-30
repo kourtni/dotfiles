@@ -127,3 +127,5 @@ Run this on the reference box after installing or removing packages:
 pacman -Qqen > ~/dotfiles/arch/pkglist-native.txt
 pacman -Qqem | grep -v -- '-debug$' > ~/dotfiles/arch/pkglist-aur.txt
 ```
+
+For a personal Mac mini desktop, use the [workstation guide](workstation/README.md) instead of the runner setup.
