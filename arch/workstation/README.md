@@ -1,30 +1,22 @@
-# Arch only on the 2018 Intel Mac mini
+# Arch workstation on the 2018 Intel Mac mini
 
 This is a post-install profile for Macmini8,1. The Arch runner instructions in the parent directory assume different disks and kernels. Skip those instructions and the runner bootstrap on this machine.
 
-## Target and recovery
-
-Arch will be the only installed OS. Keep the existing EFI System Partition for boot files. Reuse the space occupied by macOS, local Recovery and the Nix Store for Linux. No macOS partition or APFS resize is needed.
-
-Arch supplies Linux driver updates. Some Apple firmware updates arrive through macOS, so applying a future update may require reinstalling macOS. The [T2 Linux roadmap](https://wiki.t2linux.org/roadmap/) recommends preparing a [bootable macOS installer](https://support.apple.com/en-us/101578) on a separate USB drive before removal. Test that it starts without initiating installation. It can stay offline. Internet Recovery is a fallback.
-
 ## Before changing the Mac
 
-- Verify the keys you need on a separate trusted device or encrypted backup. In particular, confirm that the saved SOPS age identity can decrypt the repository secrets without displaying the plaintext. Check any SSH or signing keys you still use and confirm an independent way to sign in to GitHub. Never put private keys in Git, the Nix input directory or on the installer stick. All unpreserved files on the macOS volumes will be lost, including any local Git branches.
+- Verify the keys you need on a separate trusted device or encrypted backup. In particular, confirm that the saved SOPS age identity can decrypt the repository secrets without displaying the plaintext. Check any SSH or signing keys you still use and confirm an independent way to sign in to GitHub. Never put private keys in Git, the Nix input directory or on the installer stick. A keys-only backup leaves all other local data at risk during partitioning.
 - Save the workstation bundle off this Mac if you want to restore the local branch. It is not on GitHub and the ISO does not contain it. The Linux user settings can be recreated from the template.
 - Prepare a spare USB stick (8 GB or larger), wired keyboard, display and Ethernet. Confirm which device can be erased before writing the ISO. Disconnect the backup disk before installation.
-- Follow [T2 pre-installation](https://wiki.t2linux.org/guides/preinstall/) for USB preparation and [Startup Security Utility](https://support.apple.com/en-us/102522). Skip the dual-boot partitioning instructions. Make these settings in Command-R Recovery while the macOS administrator account is available. Booting Linux requires allowing external media and setting Secure Boot to No Security, which reduces boot protection. Keep physical control of the Mac.
+- Follow [T2 pre-installation](https://wiki.t2linux.org/guides/preinstall/) for USB preparation and Startup Security Utility. Booting Linux requires allowing external media and setting Secure Boot to No Security, which reduces boot protection. Keep physical control of the Mac.
 - Use Option at startup to test EFI Boot. Check keyboard, display, network and disk identification with `lsblk -o NAME,SIZE,MODEL,FSTYPE,MOUNTPOINTS`. Return to macOS to confirm it still boots. Follow the [firmware guide](https://wiki.t2linux.org/guides/wifi-bluetooth/) while macOS is available.
 
-If macOS has been removed, method 5 in the firmware guide extracts wireless firmware from an Apple recovery image. Use Ethernet or USB tethering and choose Monterey through Sonoma as the guide specifies. This supplies wireless firmware only.
+## Installation boundary
 
-## Erase checkpoint in the live installer
+Keep bootable macOS for Apple firmware updates and recovery. Use Arch as the default operating system. Aim for about 100 GB for macOS only if cleanup and a fresh APFS limits check allow it. The previous recommended minimum was about 240 GB, so leave extra room above the current recommended minimum for updates. Give Arch the remaining available space. See the [T2 Linux roadmap](https://wiki.t2linux.org/roadmap/). Arch updates its own drivers. The wireless firmware guide also offers method 5 without an installed macOS.
 
-Stop before formatting. Confirm independent access to the required keys, this guide and the bundle. Confirm the live installer sees the internal SSD and working networking. Identify the internal drive by model, capacity and partition contents, since earlier macOS measurements differed. Disconnect other storage except the boot USB. If the layout is unexpected, stop and recheck.
+Before resizing, verify the keys and confirm the live partition map, APFS capacity and resize limits agree. Recheck after any macOS updates. Avoid resizing while any disk operation is active. For dual boot, create a separate partition in macOS Disk Utility only after confirming the desired sizes. Preserve the Apple APFS container and existing EFI filesystem. Never use automatic whole-disk partitioning for dual boot. Recheck the target by size and model before formatting anything.
 
-After explicit erase confirmation, select manual partitioning. Preserve the existing EFI System Partition without formatting it. Remove the confirmed macOS APFS partition and allocate the freed space to Arch. For GRUB, mount the EFI partition at /boot/efi with the kernel and initramfs on a separate sufficiently sized Linux /boot or on the unencrypted root filesystem. Use the matching EFI directory when installing GRUB. If encrypting root, plan the boot and unlock configuration before formatting. Do not reuse the runner disk recipe.
-
-Use the [Arch T2 instructions](https://wiki.t2linux.org/distributions/arch/installation/) for the kernel, bootloader, fan control, sound and firmware. Use a minimal installation with Bash, Git, sudo, NetworkManager and a regular user with sudo access. Verify Ethernet and a successful boot from the installed system before continuing. Leave the display manager disabled for now.
+Use the [Arch T2 instructions](https://wiki.t2linux.org/distributions/arch/installation/) for the kernel, bootloader, fan control, sound and firmware. Use a minimal installation with Bash, Git, sudo, NetworkManager and a regular user with sudo access. Verify Ethernet and a successful boot from the installed system before continuing. Leave the display manager disabled for now. Test both Arch and macOS from the Option boot picker. Set Arch as the default by holding Control while selecting its boot entry in Startup Manager. Confirm a normal restart boots Arch and Option still lets you select macOS.
 
 ## After booting installed Arch
 
